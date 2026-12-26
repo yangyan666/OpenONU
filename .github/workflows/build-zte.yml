@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   build:
-    name: Build ZTE ZX279133/ZX279132 PON ONU Fleet (17 Profiles, Linux 7.4)
+    name: Build ZTE ZXHN F7615TV3 (MT7916, UL MU-MIMO disabled)
     runs-on: ubuntu-24.04
     steps:
       - name: Free disk space on runner
@@ -53,7 +53,7 @@ jobs:
           ./scripts/feeds update -i
           ./scripts/feeds install -a
 
-      - name: Configure ZTE 17-ONU multi-profile fleet (Linux 7.4)
+      - name: Configure ZTE F7615TV3 single-profile build (Linux 7.4)
         run: |
           {
             echo "CONFIG_TARGET_zte=y"
@@ -62,44 +62,12 @@ jobs:
             echo "CONFIG_TARGET_PER_DEVICE_ROOTFS=y"
 
             # Wired 2.5G + 3xGE PON ONUs (zxboot-ubi & nand-ubi)
-            echo "CONFIG_TARGET_DEVICE_zte_zx279133_DEVICE_star_sg350h=y"
-            echo "CONFIG_TARGET_DEVICE_PACKAGES_zte_zx279133_DEVICE_star_sg350h=\"\""
-            echo "CONFIG_TARGET_DEVICE_zte_zx279133_DEVICE_cmdc_hx5-9salite=y"
-            echo "CONFIG_TARGET_DEVICE_PACKAGES_zte_zx279133_DEVICE_cmdc_hx5-9salite=\"\""
-            echo "CONFIG_TARGET_DEVICE_zte_zx279133_DEVICE_skyworth_sk-d840n=y"
-            echo "CONFIG_TARGET_DEVICE_PACKAGES_zte_zx279133_DEVICE_skyworth_sk-d840n=\"\""
-            echo "CONFIG_TARGET_DEVICE_zte_zx279133_DEVICE_skyworth_sk-d849n-cu=y"
-            echo "CONFIG_TARGET_DEVICE_PACKAGES_zte_zx279133_DEVICE_skyworth_sk-d849n-cu=\"\""
-            echo "CONFIG_TARGET_DEVICE_zte_zx279133_DEVICE_zte_f7005mv3=y"
-            echo "CONFIG_TARGET_DEVICE_PACKAGES_zte_zx279133_DEVICE_zte_f7005mv3=\"\""
-            echo "CONFIG_TARGET_DEVICE_zte_zx279133_DEVICE_zte_f7005tv3=y"
-            echo "CONFIG_TARGET_DEVICE_PACKAGES_zte_zx279133_DEVICE_zte_f7005tv3=\"\""
-            echo "CONFIG_TARGET_DEVICE_zte_zx279133_DEVICE_zte_f7015tv3=y"
-            echo "CONFIG_TARGET_DEVICE_PACKAGES_zte_zx279133_DEVICE_zte_f7015tv3=\"\""
-            echo "CONFIG_TARGET_DEVICE_zte_zx279133_DEVICE_zte_f7015uv3b=y"
-            echo "CONFIG_TARGET_DEVICE_PACKAGES_zte_zx279133_DEVICE_zte_f7015uv3b=\"\""
 
             # Wi-Fi 6 MT7916 (WOE 0-CPU offload) & FTTR / Mesh ONUs
-            echo "CONFIG_TARGET_DEVICE_zte_zx279133_DEVICE_skyworth_sk-d847n=y"
-            echo "CONFIG_TARGET_DEVICE_PACKAGES_zte_zx279133_DEVICE_skyworth_sk-d847n=\"\""
-            echo "CONFIG_TARGET_DEVICE_zte_zx279133_DEVICE_zte_g7615=y"
-            echo "CONFIG_TARGET_DEVICE_PACKAGES_zte_zx279133_DEVICE_zte_g7615=\"\""
-            echo "CONFIG_TARGET_DEVICE_zte_zx279133_DEVICE_zte_f7615mv3=y"
-            echo "CONFIG_TARGET_DEVICE_PACKAGES_zte_zx279133_DEVICE_zte_f7615mv3=\"\""
-            echo "CONFIG_TARGET_DEVICE_zte_zx279133_DEVICE_zte_f7615mv30=y"
-            echo "CONFIG_TARGET_DEVICE_PACKAGES_zte_zx279133_DEVICE_zte_f7615mv30=\"\""
             echo "CONFIG_TARGET_DEVICE_zte_zx279133_DEVICE_zte_f7615tv3=y"
             echo "CONFIG_TARGET_DEVICE_PACKAGES_zte_zx279133_DEVICE_zte_f7615tv3=\"\""
-            echo "CONFIG_TARGET_DEVICE_zte_zx279133_DEVICE_zte_f7615uv3b=y"
-            echo "CONFIG_TARGET_DEVICE_PACKAGES_zte_zx279133_DEVICE_zte_f7615uv3b=\"\""
-            echo "CONFIG_TARGET_DEVICE_zte_zx279133_DEVICE_zte_g7615av5=y"
-            echo "CONFIG_TARGET_DEVICE_PACKAGES_zte_zx279133_DEVICE_zte_g7615av5=\"\""
-            echo "CONFIG_TARGET_DEVICE_zte_zx279133_DEVICE_zte_g7615v2=y"
-            echo "CONFIG_TARGET_DEVICE_PACKAGES_zte_zx279133_DEVICE_zte_g7615v2=\"\""
 
             # Wi-Fi 7 QCN9224 (ath12k) + ZX279201 10GBASE-R Companion ONU
-            echo "CONFIG_TARGET_DEVICE_zte_zx279133_DEVICE_zte_g7715v5=y"
-            echo "CONFIG_TARGET_DEVICE_PACKAGES_zte_zx279133_DEVICE_zte_g7715v5=\"\""
 
             cat configs/zte.config
           } > .config
@@ -151,27 +119,11 @@ jobs:
           assert_not_set 'CONFIG_PACKAGE_wpad-basic-mbedtls'
 
           for dev in \
-            star_sg350h \
-            cmdc_hx5-9salite \
-            skyworth_sk-d840n \
-            skyworth_sk-d847n \
-            skyworth_sk-d849n-cu \
-            zte_f7005mv3 \
-            zte_f7005tv3 \
-            zte_f7015tv3 \
-            zte_f7015uv3b \
-            zte_g7615 \
-            zte_f7615mv3 \
-            zte_f7615mv30 \
-            zte_f7615tv3 \
-            zte_f7615uv3b \
-            zte_g7615av5 \
-            zte_g7615v2 \
-            zte_g7715v5; do
+            zte_f7615tv3; do
             assert_cfg "CONFIG_TARGET_DEVICE_zte_zx279133_DEVICE_${dev}=y"
           done
 
-          echo "=== Verified enabled ZTE PON ONU profiles (17) ==="
+          echo "=== Verified enabled ZTE PON ONU profiles (1) ==="
           grep '^CONFIG_TARGET_DEVICE_zte_zx279133_DEVICE_.*=y$' .config
           echo "=== Verified key options ==="
           grep -E '^(CONFIG_LINUX_7_4|CONFIG_BPF_TOOLCHAIN|CONFIG_KERNEL_DEBUG_INFO_BTF|CONFIG_PACKAGE_kmod-zte-|CONFIG_PACKAGE_kmod-npu-tun|CONFIG_PACKAGE_kmod-mt7915e|CONFIG_PACKAGE_kmod-ath12k|CONFIG_PACKAGE_kmod-nft-fullcone|CONFIG_PACKAGE_dae=|CONFIG_PACKAGE_honk=|CONFIG_PACKAGE_tailscale=)' .config || true
@@ -181,7 +133,7 @@ jobs:
           make download -j8 || make download -j1 V=s
           find dl -size -1024c -exec ls -l {} \;
 
-      - name: Compile ZTE 17-ONU firmware fleet (Linux 7.4)
+      - name: Compile ZTE F7615TV3 firmware (Linux 7.4)
         run: |
           env -u CI -u GITHUB_ACTIONS make -j$(nproc) || env -u CI -u GITHUB_ACTIONS make -j1 V=s
           df -h
@@ -195,10 +147,10 @@ jobs:
           ls -lh release_out/
           SYS_COUNT=$(ls -1 release_out/*-squashfs-sysupgrade.bin 2>/dev/null | wc -l)
           INIT_COUNT=$(ls -1 release_out/*-initramfs.itb 2>/dev/null | wc -l)
-          echo "Built sysupgrade .bin count: $SYS_COUNT (expected 16; zte_f7615mv3 is Stage-1 initramfs-only)"
-          echo "Built initramfs .itb count: $INIT_COUNT (expected 17)"
-          test "$SYS_COUNT" -eq 16
-          test "$INIT_COUNT" -eq 17
+          echo "Built sysupgrade .bin count: $SYS_COUNT (expected 1)"
+          echo "Built initramfs .itb count: $INIT_COUNT (expected 1)"
+          test "$SYS_COUNT" -eq 1
+          test "$INIT_COUNT" -eq 1
 
       - name: Upload ZTE ZX279133 firmware artifacts
         uses: actions/upload-artifact@v6
@@ -208,7 +160,7 @@ jobs:
           retention-days: 7
 
   release:
-    name: Publish GitHub Release (All 17 ZTE ZX279133/ZX279132 Linux 7.4)
+    name: Publish GitHub Release (ZTE F7615TV3)
     needs: build
     runs-on: ubuntu-24.04
     permissions:

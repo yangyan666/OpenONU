@@ -1,0 +1,16 @@
+--- a/mt7915/mcu.c
++++ b/mt7915/mcu.c
+@@ -1081,8 +1081,11 @@
+ 	muru->cfg.mimo_dl_en = mvif->cap.he_mu_ebfer ||
+ 			       mvif->cap.vht_mu_ebfer ||
+ 			       mvif->cap.vht_mu_ebfee;
+-	if (!is_mt7915(&dev->mt76))
+-		muru->cfg.mimo_ul_en = true;
++	/* OpenONU local: upstream disables UL MU-MIMO for MT7915 only; on
++	 * MT7916/MT7986 it left it enabled and it causes 65-300 ms AC_BE
++	 * stalls for every HE client. Disable it here as well.
++	 */
++	muru->cfg.mimo_ul_en = false;
+ 	muru->cfg.ofdma_dl_en = true;
+ 
+ 	if (sta->deflink.vht_cap.vht_supported)
